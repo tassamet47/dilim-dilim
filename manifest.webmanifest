@@ -1,0 +1,7 @@
+{
+  "name": "Dilim Dilim", "short_name": "Dilim Dilim",
+  "description": "Pizzacını aç, büyüt, yeni şubeler kur.",
+  "start_url": "./", "scope": "./", "display": "standalone", "orientation": "any",
+  "background_color": "#d8291f", "theme_color": "#d8291f", "lang": "tr",
+  "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
