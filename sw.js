@@ -1,5 +1,5 @@
-const CACHE='dilim-dilim-v4';
-const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','lib/three.module.min.js','js/gorsel.js?v=3','js/ui.js?v=3','js/sahne.js?v=3','js/model.js?v=3','js/dukkan.js?v=3','js/ses.js?v=3'];
+const CACHE='dilim-dilim-v5';
+const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','lib/three.module.min.js','js/gorsel.js?v=4','js/ui.js?v=4','js/sahne.js?v=4','js/model.js?v=4','js/dukkan.js?v=4','js/ses.js?v=4'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('dilim-dilim-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const koy=(q,r)=>{if(r.ok||r.type==='opaque'){const c=r.clone();caches.open(CACHE).then(x=>x.put(q,c))}return r};

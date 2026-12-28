@@ -1,6 +1,6 @@
 // Pizzalar, insanlar, tezgâhlar ve şube temaları. Hepsi kodla çizilir.
-import * as T from 'three'; import { PBR, fxEkle, malzemeler } from './gorsel.js?v=3';
-import { rng, HAC } from './dukkan.js?v=3';
+import * as T from 'three'; import { PBR, fxEkle, malzemeler } from './gorsel.js?v=4';
+import { rng, HAC } from './dukkan.js?v=4';
 const C = new T.Color();
 malzemeler({ '#cdd6da #b9c4c9 #c5ccd1 #9fb4bd': [.26, .85, 0], '#33383f #24282e #23262b #24262b #3a3f47': [.35, .3, 0], '#ff9d2e': [.5, 0, 2.2], '#ffe07a': [.5, 0, 2.6], '#8fe3b0': [.2, 0, .9], '#ffc53d #fbe7ae #d63c22': [.3, 0, 0], '#a32a22 #2b2622': [.28, 0, 0], '#dff1f7 #dff4fb #7fb6cc': [.08, 0, 0], '#c98a4b #d9a566 #8f5a2c #e3bd8c': [.42, 0, 0], '#f1e4cd #e9dcc8': [.25, 0, 0], '#ffd23f': [.3, .4, 0] });
 export function bir(l) { // [geometri, renk, x,y,z, sx,sy,sz, rx,ry,rz]

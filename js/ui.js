@@ -1,5 +1,5 @@
-import { Dukkan, GEL, fiyat, URUN, INSA, IAD, ESIK, yildiz, sube, yeniKayit, tasin, uzakta, carp, tip } from './dukkan.js?v=3';
-import * as R from './sahne.js?v=3'; import { ikon, ONLUK, BAS, tema } from './model.js?v=3'; import { cal, ses, uyan, vurus, sarki } from './ses.js?v=3'; import { rng } from './dukkan.js?v=3';
+import { Dukkan, GEL, fiyat, URUN, INSA, IAD, ESIK, yildiz, sube, yeniKayit, tasin, uzakta, carp, tip } from './dukkan.js?v=4';
+import * as R from './sahne.js?v=4'; import { ikon, ONLUK, BAS, tema } from './model.js?v=4'; import { cal, ses, uyan, vurus, sarki } from './ses.js?v=4'; import { rng } from './dukkan.js?v=4';
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)]; const bic = n => { n = Math.round(n); if (n < 1e4) return n.toLocaleString('tr-TR'); const B = [[1e15, ' Kt'], [1e12, ' Tr'], [1e9, ' Mr'], [1e6, ' Mn'], [1e3, ' B']].find(b => n >= b[0]), v = n / B[0]; return (v >= 100 ? v.toFixed(0) : v.toFixed(1)).replace('.', ',') + B[1]; };
 const S = Object.assign(yeniKayit(), { onluk: 0, bas: 'asci', ses: 1, muz: 1, ogr: 0, son: Date.now() }, (() => { try { return JSON.parse(localStorage.dilim1 || '{}'); } catch { return {}; } })());
 let D, dur = false, elle = false, seri = 0, seriT = 0, hudT = 0, kayT = 0, odeN = 0, gosPara = -1, gecis = false, ipS = '';
