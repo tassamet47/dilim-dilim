@@ -1,6 +1,6 @@
-import * as T from 'three'; import { Hat, PBR, Parcacik, TUR as PT } from './gorsel.js?v=4';
-import { SX, IAD, tip, no, rng, URUN } from './dukkan.js?v=4';
-import { bir, MAT, urunGeo, ikon, istasyon, kisi, musteriOz, MOTOR, PARA, tema, sus, ONLUK, S as KURE, Q, Y } from './model.js?v=4';
+import * as T from 'three'; import { Hat, PBR, Parcacik, TUR as PT } from './gorsel.js?v=5';
+import { SX, IAD, tip, no, rng, URUN } from './dukkan.js?v=5';
+import { bir, MAT, urunGeo, ikon, istasyon, kisi, musteriOz, MOTOR, PARA, tema, sus, ONLUK, S as KURE, Q, Y } from './model.js?v=5';
 let rd, sc, cam, gun, hemi, kal = 0, D = null, t, zam = 0, ort = 16, kn = 0, dun, ist = new Map(), oyn, adam = new Map(), ekp = new Map(), mal = [], pr, par, ucan = [], pl = [], pads = [], balon = new Map(), motor, ok1, ok2, halka, pkB, pkA = '', yer = new T.Vector3(0, 14, 8), bak = new T.Vector3(), H = new T.Vector3(), hedef = null, yazi = [], FONT = 'Paytone One';
 const C = new T.Color(), lerp = (a, b, k) => a + (b - a) * k, M4 = new T.Matrix4(), QU = new T.Quaternion(), EU = new T.Euler(), P3 = new T.Vector3(), S3 = new T.Vector3();
 // Sakin kamera: hedef 'pay' kadar uzaklaşmadan kamera kıpırdamaz, sonra yumuşak yayla izler (mide bulantısına karşı; sarsıntı ve ani zoom ekleme)
