@@ -1,14 +1,15 @@
 // Pizzalar, insanlar, tezgâhlar ve şube temaları. Hepsi kodla çizilir.
-import * as T from 'three';
-import { rng, HAC } from './dukkan.js?v=1';
+import * as T from 'three'; import { PBR, fxEkle, malzemeler } from './gorsel.js?v=3';
+import { rng, HAC } from './dukkan.js?v=3';
 const C = new T.Color();
+malzemeler({ '#cdd6da #b9c4c9 #c5ccd1 #9fb4bd': [.26, .85, 0], '#33383f #24282e #23262b #24262b #3a3f47': [.35, .3, 0], '#ff9d2e': [.5, 0, 2.2], '#ffe07a': [.5, 0, 2.6], '#8fe3b0': [.2, 0, .9], '#ffc53d #fbe7ae #d63c22': [.3, 0, 0], '#a32a22 #2b2622': [.28, 0, 0], '#dff1f7 #dff4fb #7fb6cc': [.08, 0, 0], '#c98a4b #d9a566 #8f5a2c #e3bd8c': [.42, 0, 0], '#f1e4cd #e9dcc8': [.25, 0, 0], '#ffd23f': [.3, .4, 0] });
 export function bir(l) { // [geometri, renk, x,y,z, sx,sy,sz, rx,ry,rz]
   let n = 0, m = 0; const G = l.map(([g, c, x = 0, y = 0, z = 0, sx = 1, sy = sx, sz = sx, rx = 0, ry = 0, rz = 0]) => { const h = g.clone(); h.applyMatrix4(new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(sx, sy, sz))); n += h.attributes.position.count; m += h.index.count; return [h, c]; });
   const P = new Float32Array(n * 3), N = new Float32Array(n * 3), K = new Float32Array(n * 3), I = new Uint32Array(m); let a = 0, b = 0;
   for (const [h, c] of G) { P.set(h.attributes.position.array, a * 3); N.set(h.attributes.normal.array, a * 3); C.set(c); const u = h.attributes.position.count; for (let i = 0; i < u; i++) { K[(a + i) * 3] = C.r; K[(a + i) * 3 + 1] = C.g; K[(a + i) * 3 + 2] = C.b; } h.index.array.forEach((q, i) => I[b + i] = q + a); a += u; b += h.index.count; h.dispose(); }
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(N, 3)); g.setAttribute('color', new T.BufferAttribute(K, 3)); g.setIndex(new T.BufferAttribute(I, 1)); return g;
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(N, 3)); g.setAttribute('color', new T.BufferAttribute(K, 3)); g.setIndex(new T.BufferAttribute(I, 1)); return fxEkle(g);
 }
-export const MAT = new T.MeshLambertMaterial({ vertexColors: true });
+export const MAT = new PBR({ vertexColors: true });
 export const S = new T.SphereGeometry(1, 16, 12), S2 = new T.SphereGeometry(1, 9, 7), Y = new T.CylinderGeometry(1, 1, 1, 18), Y8 = new T.CylinderGeometry(1, 1, 1, 8), KON = new T.ConeGeometry(1, 1, 10), Q = new T.BoxGeometry(1, 1, 1), KP = new T.CapsuleGeometry(1, 1, 4, 10), TOR = new T.TorusGeometry(1, .28, 8, 20), YAR = new T.SphereGeometry(1, 18, 9, 0, 6.3, 0, 1.58), KESIK = new T.CylinderGeometry(.72, 1, 1, 14);
 // malzeme: [renk, biçim, adet]
 export const MALZ = { marg: [['#fff6dc', 'yuv', 5], ['#3f9142', 'yap', 4]], sucuk: [['#a32a22', 'dis', 7]], mantar: [['#efe2c8', 'man', 7]], sebze: [['#4aa03f', 'hal', 4], ['#e0402f', 'dis', 3]], karisik: [['#a32a22', 'dis', 4], ['#4aa03f', 'hal', 2], ['#2b2622', 'hal', 3], ['#efe2c8', 'man', 2]], ton: [['#e9b89d', 'yuv', 6], ['#8d5aa8', 'hal', 3]], aci: [['#d8231c', 'yap', 8]], peynir: [['#fff3cf', 'yuv', 4], ['#f39a2e', 'yuv', 4]], roka: [['#2f7d33', 'yap', 9]], misir: [['#ffd21f', 'nok', 14]], zeytin: [['#2b2622', 'hal', 8]], kofte: [['#7a4327', 'yuv', 7]] };
