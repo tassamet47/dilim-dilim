@@ -1,6 +1,6 @@
-import { Dukkan, GEL, fiyat, URUN, INSA, IAD, ESIK, yildiz, sube, yeniKayit, cevir, tasin, uzakta, carp, tip } from './dukkan.js?v=9';
-import * as R from './sahne.js?v=9'; import { ikon, ONLUK, BAS, tema } from './model.js?v=9'; import { cal, ses, uyan, vurus, sarki } from './ses.js?v=9'; import { rng } from './dukkan.js?v=9';
-import { kolKur } from './kol.js?v=9'; import * as I from './ilerleme.js?v=9'; import { tanit, modKur } from './ek.js?v=9';
+import { Dukkan, GEL, fiyat, URUN, INSA, IAD, ESIK, yildiz, sube, yeniKayit, cevir, tasin, uzakta, carp, tip } from './dukkan.js?v=10';
+import * as R from './sahne.js?v=10'; import { ikon, ONLUK, BAS, tema } from './model.js?v=10'; import { cal, ses, uyan, vurus, sarki } from './ses.js?v=10'; import { rng } from './dukkan.js?v=10';
+import { kolKur } from './kol.js?v=10'; import * as I from './ilerleme.js?v=10'; import { tanit, modKur } from './ek.js?v=10';
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)]; const bic = n => { n = Math.round(n); if (n < 1e4) return n.toLocaleString('tr-TR'); const B = [[1e15, ' Kt'], [1e12, ' Tr'], [1e9, ' Mr'], [1e6, ' Mn'], [1e3, ' B']].find(b => n >= b[0]), v = n / B[0]; return (v >= 100 ? v.toFixed(0) : v.toFixed(1)).replace('.', ',') + B[1]; };
 const S = cevir(Object.assign(yeniKayit(), { v: 0 }, { onluk: 0, bas: 'asci', ses: 1, muz: 1, ogr: 0, son: Date.now() }, (() => { try { return JSON.parse(localStorage.dilim1 || '{}'); } catch { return {}; } })()));
 let D, srG = -1, dur = false, elle = false, hudT = 0, kayT = 0, odeN = 0, gosPara = -1, gecis = false, ipS = '';
