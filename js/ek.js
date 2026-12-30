@@ -1,5 +1,5 @@
 // Dilim Dilim: görevler, yetenekler, modlar, albüm. Modlar geçici bir dükkânda oynanır, asıl kayda dokunmaz.
-import { INSA, gider } from './dukkan.js?v=5';
+import { INSA, gider } from './dukkan.js?v=6';
 const EKIP = ['kasiyer', 'asci0', 'asci1', 'komi0', 'komi1'], HEP = INSA.map(q => q[0]), yok = L => HEP.filter(k => !L.includes(k)), sn = k => Math.max(0, Math.ceil(k)) + ' sn', sat = { sure: 120, yaz: (S, k) => `${S.sat} satış · ${sn(k)}`, y: v => v + ' satış', son: S => S.sat };
 const U = n => ({ hiz: Math.min(8, n), tepsi: Math.min(10, n), firin: n, ekip: Math.min(10, n), etepsi: Math.min(8, n), reklam: n });
 const MOD = [
