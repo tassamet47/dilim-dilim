@@ -1,4 +1,4 @@
-const CACHE='dilim-dilim-v11';
+const CACHE='dilim-dilim-v12';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','js/ek.js?v=10','js/ilerleme.js?v=10','lib/three.module.min.js','js/gorsel.js?v=10','js/ui.js?v=10','js/kol.js?v=10','js/sahne.js?v=10','js/model.js?v=10','js/dukkan.js?v=10','js/ses.js?v=10'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('dilim-dilim-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
