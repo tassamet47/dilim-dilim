@@ -8,6 +8,9 @@ let son = 0;
 export const cal = {
   al(k) { if (!c || !on) return; const t = c.currentTime; if (t - son < .03) return; son = t; const m = 62 + PENTA[k % 5] + Math.min(2, k / 5 | 0) * 12; nota(f(m), t, .11, .2, 'triangle', f(m) * 1.02); nota(f(m + 12), t, .05, .07, 'square'); },
   ver(k) { if (!c || !on) return; const t = c.currentTime; if (t - son < .03) return; son = t; const m = 74 - PENTA[k % 5]; nota(f(m), t, .09, .17, 'triangle', f(m) * .97); },
+  dilim(k) { if (!c || !on) return; const t = c.currentTime, m = 67 + PENTA[k % 5] + (k / 5 | 0) * 12; nota(f(m), t, .12, .2, 'triangle', f(m) * 1.015); nota(1900 + k * 90, t, .025, .06, 'square'); },
+  tam(s) { if (!c || !on) return; const t = c.currentTime, k = 60 + Math.min(4, s - 1) * 2; nota(130, t, .16, .3, 'triangle', 65); [0, 4, 7, 12, 16].forEach((n, i) => { nota(f(k + 12 + n), t + .05 + i * .055, .34, .17, 'triangle'); nota(f(k + 24 + n), t + .05 + i * .055, .2, .05, 'sine'); }); },
+  soguk() { if (!c || !on) return; nota(520, c.currentTime, .18, .08, 'sine', 330); },
   para(v) { if (!c || !on) return; const t = c.currentTime; for (let i = 0; i < Math.min(6, 2 + Math.log10(v + 1) * 1.4 | 0); i++) nota(f(79 + PENTA[i % 5] + (i > 4 ? 12 : 0)), t + i * .045, .13, .12, 'square'); },
   ode(k) { if (!c || !on) return; nota(240 + k * 26, c.currentTime, .05, .16, 'triangle'); },
   ac() { if (!c || !on) return; const t = c.currentTime; nota(150, t, .14, .32, 'triangle', 70);[0, 4, 7, 12, 16].forEach((n, i) => nota(f(67 + n), t + .08 + i * .06, .28, .16, 'triangle')); },
